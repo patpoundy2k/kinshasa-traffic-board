@@ -703,6 +703,25 @@
       <p class="note" id="flights-board-empty" data-i18n="fihUnavailable">Données vols indisponibles pour le moment.</p>
     </section>
   </div>
+      <section class="card" id="contact-card">
+        <h2>✉️ <span data-i18n="contactTitle">Contact</span></h2>
+        <p class="note" data-i18n="contactNote">Une question, une correction, un partenariat ? Écrivez-nous — votre message arrive directement par e-mail.</p>
+        <form id="contact-form" action="https://formsubmit.co/patpoundy2kb@gmail.com" method="POST">
+          <label for="ct-name" data-i18n="contactName">Nom</label>
+          <input type="text" id="ct-name" name="name" required autocomplete="name" data-i18n-ph="contactNamePh" placeholder="Votre nom">
+          <label for="ct-email" data-i18n="contactEmail">E-mail</label>
+          <input type="email" id="ct-email" name="email" required autocomplete="email" data-i18n-ph="contactEmailPh" placeholder="votre@email.com">
+          <label for="ct-message" data-i18n="contactMessage">Message</label>
+          <textarea id="ct-message" name="message" rows="4" required maxlength="2000" data-i18n-ph="contactMessagePh" placeholder="Votre message…"></textarea>
+          <input type="hidden" name="_subject" value="Nouveau message — kinshasabouge.com">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <button type="submit" class="cta" data-i18n="contactSend">Envoyer le message</button>
+        </form>
+        <p id="contact-sent" class="note" role="status" style="display:none;color:#15803d" data-i18n="contactSent">Message envoyé — merci ! Nous vous répondrons dès que possible.</p>
+        <p id="contact-error" class="note" role="alert" style="display:none;color:#b91c1c" data-i18n="contactError">Envoi impossible pour le moment — réessayez dans un instant.</p>
+      </section>
 </main>
 
 <footer>
@@ -899,7 +918,18 @@ var I18N = {
     trainFare: "Tarif",
     trainSchedule: "Horaires",
     plannerPresets: "Trajets fréquents",
-    photoCredit: "Photo : Boulevard du 30 Juin, Gombe — via RFI / Afrique"
+    photoCredit: "Photo : Boulevard du 30 Juin, Gombe — via RFI / Afrique",
+    contactTitle: "Contact",
+    contactNote: "Une question, une correction, un partenariat ? Écrivez-nous — votre message arrive directement par e-mail.",
+    contactName: "Nom",
+    contactNamePh: "Votre nom",
+    contactEmail: "E-mail",
+    contactEmailPh: "votre@email.com",
+    contactMessage: "Message",
+    contactMessagePh: "Votre message…",
+    contactSend: "Envoyer le message",
+    contactSent: "Message envoyé — merci ! Nous vous répondrons dès que possible.",
+    contactError: "Envoi impossible pour le moment — réessayez dans un instant.",
   },
   en: {
     tagline: "Traffic in Kinshasa: main arteries, typical congestion, roadworks, live weather and crowd-reported jams.",
@@ -1063,7 +1093,18 @@ var I18N = {
     trainFare: "Fare",
     trainSchedule: "Schedule",
     plannerPresets: "Frequent trips",
-    photoCredit: "Photo: Boulevard du 30 Juin, Gombe — via RFI / Afrique"
+    photoCredit: "Photo: Boulevard du 30 Juin, Gombe — via RFI / Afrique",
+    contactTitle: "Contact",
+    contactNote: "A question, a correction, a partnership? Write to us — your message arrives directly by email.",
+    contactName: "Name",
+    contactNamePh: "Your name",
+    contactEmail: "Email",
+    contactEmailPh: "you@email.com",
+    contactMessage: "Message",
+    contactMessagePh: "Your message…",
+    contactSend: "Send message",
+    contactSent: "Message sent — thank you! We will reply as soon as possible.",
+    contactError: "Couldn't send right now — please try again in a moment.",
   }
 };
 
@@ -1916,7 +1957,37 @@ document.getElementById('report-form').addEventListener('submit', function(ev){
   });
 });
 
-/* ---- Flights (live ADS-B — MapLibre port of flight-layer/flights.js,
+/* ---- Contact form (FormSubmit — delivers to patpoundy2kb@gmail.com).
+       Submitted via fetch to the FormSubmit AJAX endpoint so the visitor
+       stays on the page and sees an inline confirmation. The first ever
+       submission triggers a FormSubmit activation email to the address —
+       it must be clicked once before messages are delivered. ---- */
+    document.getElementById('contact-form').addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var form = document.getElementById('contact-form');
+      var sentEl = document.getElementById('contact-sent');
+      var errEl = document.getElementById('contact-error');
+      var btn = form.querySelector('button[type=submit]');
+      if (btn) btn.disabled = true;
+      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      }).then(function(r){
+        if (!r.ok) throw new Error('post ' + r.status);
+        return r.json();
+      }).then(function(){
+        form.reset();
+        if (errEl) errEl.style.display = 'none';
+        if (sentEl) sentEl.style.display = '';
+        if (btn) btn.disabled = false;
+      }).catch(function(){
+        if (sentEl) sentEl.style.display = 'none';
+        if (errEl){ errEl.textContent = t('contactError'); errEl.style.display = ''; }
+        if (btn) btn.disabled = false;
+      });
+    });
+    /* ---- Flights (live ADS-B — MapLibre port of flight-layer/flights.js,
    which targeted the previous map library). Only four airlines are plotted:
    Congo Airways (COG), Ethiopian (ETH), Air France (AFR), Brussels
    Airlines (BEL). The page reads the kinshasa-flights relay
