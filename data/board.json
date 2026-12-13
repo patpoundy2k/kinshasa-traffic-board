@@ -21228,41 +21228,113 @@
   }
  },
  "flightsBoard": {
-  "checkedAt": "2026-12-12T07:20:59Z",
+  "checkedAt": "2026-12-13T05:46:36Z",
   "source": "AeroDataBox",
   "departures": [
    {
-    "flight": "ET 88",
-    "airline": "Ethiopian",
+    "flight": "BU 1256",
+    "airline": "CAA",
     "to": {
-     "iata": "",
-     "name": "Beni"
+     "iata": "FKI",
+     "name": "Kisangani"
     },
-    "sched": "2026-12-12T08:30+01:00",
+    "sched": "2026-12-13T08:00+01:00",
     "revised": null,
     "status": "Unknown",
     "quality": "Basic"
    },
    {
-    "flight": "ET 72",
+    "flight": "ET 60",
     "airline": "Ethiopian",
     "to": {
-     "iata": "GMA",
-     "name": "Gemena"
+     "iata": "FBM",
+     "name": "Lubumbashi"
     },
-    "sched": "2026-12-12T09:00+01:00",
+    "sched": "2026-12-13T08:00+01:00",
     "revised": null,
     "status": "Unknown",
     "quality": "Basic"
    },
    {
-    "flight": "KP 45",
+    "flight": "ET 85",
+    "airline": "Ethiopian",
+    "to": {
+     "iata": "FMI",
+     "name": "Lubumbashi"
+    },
+    "sched": "2026-12-13T08:30+01:00",
+    "revised": null,
+    "status": "Unknown",
+    "quality": "Basic"
+   },
+   {
+    "flight": "BU 1671",
+    "airline": "CAA",
+    "to": {
+     "iata": "FBM",
+     "name": "Lubumbashi"
+    },
+    "sched": "2026-12-13T09:00+01:00",
+    "revised": null,
+    "status": "Unknown",
+    "quality": "Basic"
+   },
+   {
+    "flight": "ET 76",
+    "airline": "Ethiopian",
+    "to": {
+     "iata": "KGA",
+     "name": "Kananga"
+    },
+    "sched": "2026-12-13T09:00+01:00",
+    "revised": null,
+    "status": "Unknown",
+    "quality": "Basic"
+   },
+   {
+    "flight": "KP 71",
     "airline": "ASKY",
     "to": {
      "iata": "LFW",
      "name": "Lomé"
     },
-    "sched": "2026-12-12T09:05+01:00",
+    "sched": "2026-12-13T09:05+01:00",
+    "revised": null,
+    "status": "Unknown",
+    "quality": "Basic"
+   },
+   {
+    "flight": "HF 837",
+    "airline": "Air Cote D'Ivoire",
+    "to": {
+     "iata": "ABJ",
+     "name": "Abidjan"
+    },
+    "sched": "2026-12-13T09:45+01:00",
+    "revised": null,
+    "status": "Unknown",
+    "quality": "Basic"
+   },
+   {
+    "flight": "BU 1257",
+    "airline": "CAA",
+    "to": {
+     "iata": "KND",
+     "name": "Kindu"
+    },
+    "sched": "2026-12-13T10:00+01:00",
+    "revised": null,
+    "status": "Unknown",
+    "quality": "Basic"
+   },
+   {
+    "flight": "ET 78",
+    "airline": "Ethiopian",
+    "to": {
+     "iata": "KND",
+     "name": "Kindu"
+    },
+    "sched": "2026-12-13T10:00+01:00",
     "revised": null,
     "status": "Unknown",
     "quality": "Basic"
@@ -21274,7 +21346,7 @@
      "iata": "MDK",
      "name": "Mbandaka"
     },
-    "sched": "2026-12-12T10:00+01:00",
+    "sched": "2026-12-13T10:00+01:00",
     "revised": null,
     "status": "Unknown",
     "quality": "Basic"
@@ -21286,7 +21358,7 @@
      "iata": "BRU",
      "name": "Brussels"
     },
-    "sched": "2026-12-12T10:00+01:00",
+    "sched": "2026-12-13T10:00+01:00",
     "revised": null,
     "status": "Expected",
     "quality": "Basic"
@@ -21298,43 +21370,7 @@
      "iata": "NBO",
      "name": "Nairobi"
     },
-    "sched": "2026-12-12T10:00+01:00",
-    "revised": null,
-    "status": "Unknown",
-    "quality": "Basic"
-   },
-   {
-    "flight": "BU 1414",
-    "airline": "CAA",
-    "to": {
-     "iata": "MJM",
-     "name": "Mbuji Mayi"
-    },
-    "sched": "2026-12-12T11:30+01:00",
-    "revised": null,
-    "status": "Unknown",
-    "quality": "Basic"
-   },
-   {
-    "flight": "BU 1641",
-    "airline": "CAA",
-    "to": {
-     "iata": "FKI",
-     "name": "Kisangani"
-    },
-    "sched": "2026-12-12T12:00+01:00",
-    "revised": null,
-    "status": "Unknown",
-    "quality": "Basic"
-   },
-   {
-    "flight": "ET 840",
-    "airline": "Ethiopian",
-    "to": {
-     "iata": "ADD",
-     "name": "Addis Ababa"
-    },
-    "sched": "2026-12-12T13:25+01:00",
+    "sched": "2026-12-13T10:00+01:00",
     "revised": null,
     "status": "Unknown",
     "quality": "Basic"
@@ -21346,9 +21382,33 @@
      "iata": "FBM",
      "name": "Lubumbashi"
     },
-    "sched": "2026-12-12T13:45+01:00",
+    "sched": "2026-12-13T10:55+01:00",
     "revised": null,
     "status": "Unknown",
+    "quality": "Basic"
+   },
+   {
+    "flight": "TC 225",
+    "airline": "Air Tanzania",
+    "to": {
+     "iata": "DAR",
+     "name": "Dar es Salaam"
+    },
+    "sched": "2026-12-13T12:50+01:00",
+    "revised": null,
+    "status": "Expected",
+    "quality": "Basic"
+   },
+   {
+    "flight": "ET 840",
+    "airline": "Ethiopian",
+    "to": {
+     "iata": "ADD",
+     "name": "Addis Ababa"
+    },
+    "sched": "2026-12-13T13:25+01:00",
+    "revised": null,
+    "status": "Expected",
     "quality": "Basic"
    },
    {
@@ -21358,19 +21418,7 @@
      "iata": "FKI",
      "name": "Kisangani"
     },
-    "sched": "2026-12-12T14:00+01:00",
-    "revised": null,
-    "status": "Unknown",
-    "quality": "Basic"
-   },
-   {
-    "flight": "UR 881",
-    "airline": "Uganda",
-    "to": {
-     "iata": "EBB",
-     "name": "Kampala"
-    },
-    "sched": "2026-12-12T14:45+01:00",
+    "sched": "2026-12-13T14:00+01:00",
     "revised": null,
     "status": "Expected",
     "quality": "Basic"
@@ -21382,19 +21430,19 @@
      "iata": "FBM",
      "name": "Lubumbashi"
     },
-    "sched": "2026-12-12T15:00+01:00",
+    "sched": "2026-12-13T15:00+01:00",
     "revised": null,
     "status": "Expected",
     "quality": "Basic"
    },
    {
-    "flight": "QR 1491",
-    "airline": "Qatar",
+    "flight": "ET 96",
+    "airline": "Ethiopian",
     "to": {
-     "iata": "NBJ",
-     "name": "Luanda"
+     "iata": "",
+     "name": "Moanda"
     },
-    "sched": "2026-12-12T15:35+01:00",
+    "sched": "2026-12-13T15:00+01:00",
     "revised": null,
     "status": "Expected",
     "quality": "Basic"
@@ -21406,7 +21454,19 @@
      "iata": "FBM",
      "name": "Lubumbashi"
     },
-    "sched": "2026-12-12T16:00+01:00",
+    "sched": "2026-12-13T16:00+01:00",
+    "revised": null,
+    "status": "Expected",
+    "quality": "Basic"
+   },
+   {
+    "flight": "BU 1613",
+    "airline": "CAA",
+    "to": {
+     "iata": "FBM",
+     "name": "Lubumbashi"
+    },
+    "sched": "2026-12-13T18:30+01:00",
     "revised": null,
     "status": "Expected",
     "quality": "Basic"
@@ -21418,31 +21478,7 @@
      "iata": "JNB",
      "name": "Jo'anna"
     },
-    "sched": "2026-12-12T18:45+01:00",
-    "revised": null,
-    "status": "Expected",
-    "quality": "Basic"
-   },
-   {
-    "flight": "AF 722",
-    "airline": "Air France",
-    "to": {
-     "iata": "BZV",
-     "name": "Brazzaville"
-    },
-    "sched": "2026-12-12T19:30+01:00",
-    "revised": null,
-    "status": "Expected",
-    "quality": "Basic"
-   },
-   {
-    "flight": "HF 836",
-    "airline": "Air Cote D'Ivoire",
-    "to": {
-     "iata": "BZV",
-     "name": "Brazzaville"
-    },
-    "sched": "2026-12-12T20:10+01:00",
+    "sched": "2026-12-13T18:45+01:00",
     "revised": null,
     "status": "Expected",
     "quality": "Basic"
@@ -21450,13 +21486,13 @@
   ],
   "arrivals": [
    {
-    "flight": "KP 45",
+    "flight": "KP 71",
     "airline": "ASKY",
     "from": {
-     "iata": "BZV",
-     "name": "Brazzaville"
+     "iata": "JNB",
+     "name": "Jo'anna"
     },
-    "sched": "2026-12-12T08:25+01:00",
+    "sched": "2026-12-13T08:25+01:00",
     "revised": null,
     "status": "Unknown",
     "quality": "Basic"
@@ -21468,7 +21504,7 @@
      "iata": "FBM",
      "name": "Lubumbashi"
     },
-    "sched": "2026-12-12T09:00+01:00",
+    "sched": "2026-12-13T09:00+01:00",
     "revised": null,
     "status": "Unknown",
     "quality": "Basic"
@@ -21480,31 +21516,19 @@
      "iata": "NBO",
      "name": "Nairobi"
     },
-    "sched": "2026-12-12T09:00+01:00",
+    "sched": "2026-12-13T09:00+01:00",
     "revised": null,
     "status": "Unknown",
     "quality": "Basic"
    },
    {
-    "flight": "BU 1413",
-    "airline": "CAA",
+    "flight": "HF 837",
+    "airline": "Air Cote D'Ivoire",
     "from": {
-     "iata": "MJM",
-     "name": "Mbuji Mayi"
+     "iata": "BZV",
+     "name": "Brazzaville"
     },
-    "sched": "2026-12-12T10:45+01:00",
-    "revised": null,
-    "status": "Unknown",
-    "quality": "Basic"
-   },
-   {
-    "flight": "BU 1162",
-    "airline": "CAA",
-    "from": {
-     "iata": "MDK",
-     "name": "Mbandaka"
-    },
-    "sched": "2026-12-12T11:15+01:00",
+    "sched": "2026-12-13T09:05+01:00",
     "revised": null,
     "status": "Unknown",
     "quality": "Basic"
@@ -21516,7 +21540,19 @@
      "iata": "FBM",
      "name": "Lubumbashi"
     },
-    "sched": "2026-12-12T11:30+01:00",
+    "sched": "2026-12-13T09:30+01:00",
+    "revised": null,
+    "status": "Unknown",
+    "quality": "Basic"
+   },
+   {
+    "flight": "TC 224",
+    "airline": "Air Tanzania",
+    "from": {
+     "iata": "DAR",
+     "name": "Dar es Salaam"
+    },
+    "sched": "2026-12-13T11:50+01:00",
     "revised": null,
     "status": "Unknown",
     "quality": "Basic"
@@ -21528,81 +21564,21 @@
      "iata": "ADD",
      "name": "Addis Ababa"
     },
-    "sched": "2026-12-12T12:10+01:00",
+    "sched": "2026-12-13T12:10+01:00",
     "revised": null,
     "status": "Unknown",
     "quality": "Basic"
    },
    {
-    "flight": "ET 73",
+    "flight": "ET 77",
     "airline": "Ethiopian",
     "from": {
-     "iata": "GMA",
-     "name": "Gemena"
+     "iata": "KGA",
+     "name": "Kananga"
     },
-    "sched": "2026-12-12T13:20+01:00",
-    "revised": null,
-    "status": "Unknown",
-    "quality": "Basic"
-   },
-   {
-    "flight": "ET 81",
-    "airline": "Ethiopian",
-    "from": {
-     "iata": "MDK",
-     "name": "Mbandaka"
-    },
-    "sched": "2026-12-12T13:40+01:00",
-    "revised": null,
-    "status": "Unknown",
-    "quality": "Basic"
-   },
-   {
-    "flight": "ET 61",
-    "airline": "Ethiopian",
-    "from": {
-     "iata": "FBM",
-     "name": "Lubumbashi"
-    },
-    "sched": "2026-12-12T14:00+01:00",
-    "revised": null,
-    "status": "Unknown",
-    "quality": "Basic"
-   },
-   {
-    "flight": "ET 84",
-    "airline": "Ethiopian",
-    "from": {
-     "iata": "FMI",
-     "name": "Lubumbashi"
-    },
-    "sched": "2026-12-12T14:00+01:00",
-    "revised": null,
-    "status": "Unknown",
-    "quality": "Basic"
-   },
-   {
-    "flight": "QR 1491",
-    "airline": "Qatar",
-    "from": {
-     "iata": "DOH",
-     "name": "Doha"
-    },
-    "sched": "2026-12-12T14:00+01:00",
+    "sched": "2026-12-13T13:00+01:00",
     "revised": null,
     "status": "Expected",
-    "quality": "Basic"
-   },
-   {
-    "flight": "UR 880",
-    "airline": "Uganda",
-    "from": {
-     "iata": "EBB",
-     "name": "Kampala"
-    },
-    "sched": "2026-12-12T14:00+01:00",
-    "revised": null,
-    "status": "Unknown",
     "quality": "Basic"
    },
    {
@@ -21612,43 +21588,79 @@
      "iata": "KND",
      "name": "Kindu"
     },
-    "sched": "2026-12-12T14:30+01:00",
+    "sched": "2026-12-13T13:30+01:00",
     "revised": null,
     "status": "Expected",
     "quality": "Basic"
    },
    {
-    "flight": "BU 1642",
-    "airline": "CAA",
-    "from": {
-     "iata": "FKI",
-     "name": "Kisangani"
-    },
-    "sched": "2026-12-12T16:45+01:00",
-    "revised": null,
-    "status": "Expected",
-    "quality": "Basic"
-   },
-   {
-    "flight": "ET 89",
+    "flight": "ET 61",
     "airline": "Ethiopian",
     "from": {
-     "iata": "",
-     "name": "Beni"
+     "iata": "FBM",
+     "name": "Lubumbashi"
     },
-    "sched": "2026-12-12T17:20+01:00",
+    "sched": "2026-12-13T14:00+01:00",
     "revised": null,
     "status": "Expected",
     "quality": "Basic"
    },
    {
-    "flight": "AF 722",
-    "airline": "Air France",
+    "flight": "ET 81",
+    "airline": "Ethiopian",
     "from": {
-     "iata": "CDG",
-     "name": "Paris"
+     "iata": "MDK",
+     "name": "Mbandaka"
     },
-    "sched": "2026-12-12T17:50+01:00",
+    "sched": "2026-12-13T14:10+01:00",
+    "revised": null,
+    "status": "Expected",
+    "quality": "Basic"
+   },
+   {
+    "flight": "BU 1256",
+    "airline": "CAA",
+    "from": {
+     "iata": "KND",
+     "name": "Kindu"
+    },
+    "sched": "2026-12-13T14:30+01:00",
+    "revised": null,
+    "status": "Expected",
+    "quality": "Basic"
+   },
+   {
+    "flight": "ET 79",
+    "airline": "Ethiopian",
+    "from": {
+     "iata": "KND",
+     "name": "Kindu"
+    },
+    "sched": "2026-12-13T15:00+01:00",
+    "revised": null,
+    "status": "Expected",
+    "quality": "Basic"
+   },
+   {
+    "flight": "BU 1672",
+    "airline": "CAA",
+    "from": {
+     "iata": "FBM",
+     "name": "Lubumbashi"
+    },
+    "sched": "2026-12-13T15:45+01:00",
+    "revised": null,
+    "status": "Expected",
+    "quality": "Basic"
+   },
+   {
+    "flight": "BU 1614",
+    "airline": "CAA",
+    "from": {
+     "iata": "FBM",
+     "name": "Lubumbashi"
+    },
+    "sched": "2026-12-13T17:15+01:00",
     "revised": null,
     "status": "Expected",
     "quality": "Basic"
@@ -21660,55 +21672,19 @@
      "iata": "LFW",
      "name": "Lomé"
     },
-    "sched": "2026-12-12T18:05+01:00",
+    "sched": "2026-12-13T18:05+01:00",
     "revised": null,
     "status": "Expected",
     "quality": "Basic"
    },
    {
-    "flight": "ET 71",
+    "flight": "ET 97",
     "airline": "Ethiopian",
     "from": {
-     "iata": "FKI",
-     "name": "Kisangani"
+     "iata": "",
+     "name": "Moanda"
     },
-    "sched": "2026-12-12T19:00+01:00",
-    "revised": null,
-    "status": "Expected",
-    "quality": "Basic"
-   },
-   {
-    "flight": "ET 865",
-    "airline": "Ethiopian",
-    "from": {
-     "iata": "ADD",
-     "name": "Addis Ababa"
-    },
-    "sched": "2026-12-12T19:00+01:00",
-    "revised": null,
-    "status": "Expected",
-    "quality": "Basic"
-   },
-   {
-    "flight": "HF 836",
-    "airline": "Air Cote D'Ivoire",
-    "from": {
-     "iata": "ABJ",
-     "name": "Abidjan"
-    },
-    "sched": "2026-12-12T19:30+01:00",
-    "revised": null,
-    "status": "Expected",
-    "quality": "Basic"
-   },
-   {
-    "flight": "J7 374",
-    "airline": "Afrijet",
-    "from": {
-     "iata": "PNR",
-     "name": "Pointe Noire"
-    },
-    "sched": "2026-12-12T19:35+01:00",
+    "sched": "2026-12-13T18:25+01:00",
     "revised": null,
     "status": "Expected",
     "quality": "Basic"
