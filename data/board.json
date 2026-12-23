@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "city": {
   "name": "Kinshasa",
   "lat": -4.325,
@@ -21200,103 +21200,103 @@
   "reports": "Jam reports are shared with all visitors via the kinshasa-reports Worker (Cloudflare D1, see reports-worker/) and stay visible for 24 hours; the page also keeps the visitor's own reports on-device as a fallback record."
  },
  "live": {
-  "checkedAt": "2026-12-22T23:40:03Z",
+  "checkedAt": "2026-12-23T00:13:37Z",
   "source": "Google Routes",
   "arteries": {
    "av-elengesa-bypass": {
     "ratio": 0.99,
     "level": "fluid",
-    "mins": 31.8,
+    "mins": 31.7,
     "staticMins": 32.0
    },
    "av-huileries": {
-    "ratio": 0.81,
+    "ratio": 0.75,
     "level": "fluid",
-    "mins": 9.5,
+    "mins": 8.8,
     "staticMins": 11.7
    },
    "av-kasa-vubu": {
-    "ratio": 0.82,
+    "ratio": 0.78,
     "level": "fluid",
-    "mins": 28.4,
+    "mins": 26.9,
     "staticMins": 34.6
    },
    "av-liberation": {
-    "ratio": 0.74,
+    "ratio": 0.72,
     "level": "fluid",
-    "mins": 45.7,
+    "mins": 44.1,
     "staticMins": 61.6
    },
    "av-mondjiba": {
-    "ratio": 0.75,
+    "ratio": 0.7,
     "level": "fluid",
-    "mins": 7.7,
+    "mins": 7.2,
     "staticMins": 10.2
    },
    "av-nguma": {
-    "ratio": 0.9,
+    "ratio": 0.84,
     "level": "fluid",
-    "mins": 13.0,
+    "mins": 12.2,
     "staticMins": 14.5
    },
    "av-tourisme": {
-    "ratio": 0.99,
+    "ratio": 0.95,
     "level": "fluid",
-    "mins": 17.2,
+    "mins": 16.3,
     "staticMins": 17.3
    },
    "av-universite": {
-    "ratio": 0.89,
+    "ratio": 0.87,
     "level": "fluid",
-    "mins": 66.3,
+    "mins": 64.6,
     "staticMins": 74.2
    },
    "av-victoire": {
-    "ratio": 0.79,
+    "ratio": 0.78,
     "level": "fluid",
-    "mins": 10.2,
+    "mins": 9.9,
     "staticMins": 12.8
    },
    "bd-30-juin": {
     "ratio": 0.62,
     "level": "fluid",
-    "mins": 10.4,
+    "mins": 10.5,
     "staticMins": 16.9
    },
    "bd-lumumba": {
-    "ratio": 0.76,
+    "ratio": 0.74,
     "level": "fluid",
-    "mins": 47.9,
+    "mins": 46.7,
     "staticMins": 63.4
    },
    "bd-sendwe": {
-    "ratio": 0.65,
+    "ratio": 0.63,
     "level": "fluid",
-    "mins": 4.3,
+    "mins": 4.1,
     "staticMins": 6.5
    },
    "bd-triomphal": {
-    "ratio": 0.77,
+    "ratio": 0.72,
     "level": "fluid",
-    "mins": 15.1,
+    "mins": 14.0,
     "staticMins": 19.5
    },
    "bd-tshatshi": {
-    "ratio": 0.83,
+    "ratio": 0.81,
     "level": "fluid",
-    "mins": 5.6,
+    "mins": 5.5,
     "staticMins": 6.8
    },
    "poids-lourds": {
-    "ratio": 0.72,
+    "ratio": 0.7,
     "level": "fluid",
-    "mins": 2.2,
+    "mins": 2.1,
     "staticMins": 3.0
    },
    "rn1-matadi": {
-    "ratio": 0.86,
+    "ratio": 0.83,
     "level": "fluid",
-    "mins": 61.8,
+    "mins": 59.6,
     "staticMins": 71.5
    }
   }
