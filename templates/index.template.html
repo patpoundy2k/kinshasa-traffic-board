@@ -300,6 +300,7 @@
   .badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px;color:#fff;vertical-align:1px}
   .b-active{background:var(--green)} .b-stopped{background:var(--red)}
   .b-stalled{background:var(--orange)} .b-progressing{background:var(--brand-2)} .b-degraded{background:#a16207}
+  .b-finished{background:#15803d} .b-unconfirmed{background:#6b7280}
   .pill{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 9px;color:#fff}
   .p-river{background:var(--brand-2)}
 
@@ -526,7 +527,7 @@
       <div class="kpi-bar"><i id="kpi-speed-bar" style="width:0%"></i></div>
     </article>
     <article class="kpi">
-      <div class="kpi-label" id="kpi-alerts-label">Alertes actives — novembre</div>
+      <div class="kpi-label" id="kpi-alerts-label">Alertes actives</div>
       <div class="kpi-num" id="kpi-alerts-num">—</div>
       <div class="kpi-sub" id="kpi-alerts-sub"></div>
       <div class="kpi-bar"><i id="kpi-alerts-bar" style="width:0%"></i></div>
@@ -556,10 +557,10 @@
 
       <section class="card" id="alerts-card">
         <div class="card-head">
-          <h2>⚠️ <span id="alerts-title">Alertes &amp; travaux — novembre</span></h2>
-          <span class="badge-nov" id="alerts-count">3 en novembre</span>
+          <h2>⚠️ <span id="alerts-title">Alertes &amp; travaux — décembre 2026</span></h2>
+          <span class="badge-nov" id="alerts-count">Dernier point presse : 30 déc. 2026</span>
         </div>
-        <p class="sub" data-i18n="alertsNote">Les mises à jour de novembre en tête, puis l'ensemble des chantiers signalés dans la presse.</p>
+        <p class="sub" data-i18n="alertsNote">Les alertes les plus récentes en tête, puis l'ensemble des chantiers signalés dans la presse. Les travaux terminés ou dont le délai annoncé est écoulé sont marqués comme tels.</p>
         <div id="alerts-list">
 {{ROADWORKS_LIST_HTML}}
         </div>
@@ -834,7 +835,7 @@ var I18N = {
     fuelNote: "Prix officiel par zone — arrêté du {D}. Source : Ministère de l'Économie nationale (CSPPP). Le même prix s'applique dans toutes les stations de la zone.",
     fuelCheck: "Vérification hebdomadaire (GlobalPetrolPrices)",
     fuelUnavailable: "Prix du carburant indisponible pour le moment.",
-    status: { active:"En cours", stopped:"À l'arrêt", stalled:"Presque à l'arrêt", progressing:"En progression", degraded:"Dégradé" },
+    status: { active:"En cours", stopped:"À l'arrêt", stalled:"Presque à l'arrêt", progressing:"En progression", degraded:"Dégradé", finished:"Terminé", unconfirmed:"À confirmer" },
     heroTag: "KINSHASA · CIRCULATION EN DIRECT",
     heroTitle: "La circulation de Kinshasa, d'un seul coup d'œil.",
     heroFluid: "artères fluides",
@@ -848,8 +849,8 @@ var I18N = {
     kpiSpeedSub: "estimation à partir de la fluidité",
     kpiAlerts: "Alertes actives",
     alertsTitle: "Alertes & travaux",
-    alertsNote: "Les mises à jour du mois en tête, puis l'ensemble des chantiers signalés dans la presse.",
-    alertsCount: "{N} en {M}",
+    alertsNote: "Les alertes les plus récentes en tête, puis l'ensemble des chantiers signalés dans la presse. Les travaux terminés ou dont le délai annoncé est écoulé sont marqués comme tels.",
+    alertsCount: "Dernier point presse : {D}",
     artFilterAll: "Toutes",
     artFilterFluid: "Fluides",
     artFilterDense: "Denses",
@@ -1009,7 +1010,7 @@ var I18N = {
     fuelNote: "Official zonal price — decree of {D}. Source: Ministry of National Economy (CSPPP). The same price applies at every station in the zone.",
     fuelCheck: "Weekly cross-check (GlobalPetrolPrices)",
     fuelUnavailable: "Fuel price unavailable right now.",
-    status: { active:"Active", stopped:"Stopped", stalled:"Nearly stopped", progressing:"Progressing", degraded:"Degraded" },
+    status: { active:"Active", stopped:"Stopped", stalled:"Nearly stopped", progressing:"Progressing", degraded:"Degraded", finished:"Finished", unconfirmed:"Unconfirmed" },
     heroTag: "KINSHASA · LIVE TRAFFIC",
     heroTitle: "Kinshasa traffic, at a glance.",
     heroFluid: "fluid arteries",
@@ -1023,8 +1024,8 @@ var I18N = {
     kpiSpeedSub: "estimate from fluidity",
     kpiAlerts: "Active alerts",
     alertsTitle: "Alerts & roadworks",
-    alertsNote: "This month's updates first, then all press-reported works.",
-    alertsCount: "{N} in {M}",
+    alertsNote: "Most recent alerts first, then all press-reported works. Finished works, or those whose announced period has elapsed, are marked as such.",
+    alertsCount: "Latest press update: {D}",
     artFilterAll: "All",
     artFilterFluid: "Fluid",
     artFilterDense: "Congested",
@@ -1204,16 +1205,37 @@ function kpiFluidity(){
   BOARD.arteries.features.forEach(function(f){ if (displayLevel(f.properties) === 'fluid') n++; });
   return { n: n, total: total, pct: total ? Math.round(n / total * 100) : 0 };
 }
-function currentMonthKey(){ return String(BOARD.generated || '').slice(0, 7); }
-function monthRoadworks(){
-  var k = currentMonthKey();
-  return BOARD.roadworks.filter(function(rw){ return String(rw.date || '').indexOf(k) === 0; });
+/* Alerts freshness: the heading/KPI follow the latest press-report
+   date in the data (not the page generation month, which left a stale
+   month heading with zero items), and an announced period that has
+   elapsed is never counted or shown as ongoing. */
+function alertStatus(rw){
+  var today = new Date().toISOString().slice(0, 10);
+  if (rw.valid_until && rw.valid_until < today &&
+      (rw.status === 'active' || rw.status === 'progressing' || rw.status === 'degraded')){
+    return 'unconfirmed';
+  }
+  return rw.status;
+}
+function latestAlertDate(){
+  var latest = '';
+  BOARD.roadworks.forEach(function(rw){
+    if (String(rw.date || '') > latest) latest = String(rw.date);
+  });
+  return latest;
+}
+function activeRoadworks(){
+  return BOARD.roadworks.filter(function(rw){
+    var st = alertStatus(rw);
+    return st === 'active' || st === 'progressing' || st === 'degraded' || st === 'unconfirmed';
+  });
 }
 function monthName(){
-  var k = currentMonthKey(); var p = k.split('-');
-  if (p.length !== 2) return '';
+  var p = latestAlertDate().split('-');
+  if (p.length !== 3) return '';
   var m = parseInt(p[1], 10);
-  return (FUEL_MONTHS[lang] && FUEL_MONTHS[lang][m - 1]) || '';
+  var name = (FUEL_MONTHS[lang] && FUEL_MONTHS[lang][m - 1]) || '';
+  return name ? name + ' ' + p[0] : '';
 }
 function renderKPIs(){
   var f = kpiFluidity();
@@ -1226,20 +1248,20 @@ function renderKPIs(){
   var speed = Math.round(52 * (f.pct / 100) + 6);
   var sp = document.getElementById('kpi-speed-num'); if (sp) sp.textContent = speed + ' km/h';
   var sb = document.getElementById('kpi-speed-bar'); if (sb) sb.style.width = Math.min(100, Math.round(speed / 60 * 100)) + '%';
-  var nov = monthRoadworks();
-  var an = document.getElementById('kpi-alerts-num'); if (an) an.textContent = nov.length;
+  var act = activeRoadworks();
+  var an = document.getElementById('kpi-alerts-num'); if (an) an.textContent = act.length;
   var asub = document.getElementById('kpi-alerts-sub');
-  if (asub) asub.textContent = nov.map(function(rw){
+  if (asub) asub.textContent = act.slice(0, 4).map(function(rw){
     return (lang === 'fr' ? rw.title_fr : rw.title_en).split(' — ')[0];
   }).join(' · ');
   var ab = document.getElementById('kpi-alerts-bar');
-  if (ab) ab.style.width = BOARD.roadworks.length ? Math.min(100, Math.round(nov.length / BOARD.roadworks.length * 100)) + '%' : '0%';
+  if (ab) ab.style.width = BOARD.roadworks.length ? Math.min(100, Math.round(act.length / BOARD.roadworks.length * 100)) + '%' : '0%';
   var alab = document.getElementById('kpi-alerts-label');
-  if (alab) alab.textContent = t('kpiAlerts') + (monthName() ? ' — ' + monthName() : '');
+  if (alab) alab.textContent = t('kpiAlerts');
   var atitle = document.getElementById('alerts-title');
   if (atitle) atitle.textContent = t('alertsTitle') + (monthName() ? ' — ' + monthName() : '');
   var ac = document.getElementById('alerts-count');
-  if (ac) ac.textContent = t('alertsCount').replace('{N}', nov.length).replace('{M}', monthName());
+  if (ac) ac.textContent = t('alertsCount').replace('{D}', fmtAlertDate(latestAlertDate()) + ' ' + latestAlertDate().slice(0, 4));
 }
 function updateHeroStats(){
   var f = kpiFluidity();
@@ -1705,7 +1727,7 @@ function renderArteriesList(){
   var count = document.getElementById('art-count');
   if (count) count.textContent = t('artCount').replace('{N}', BOARD.arteries.features.length);
 }
-var ALERT_ICON = { active: '🚧', stopped: '🛑', stalled: '⚠️', progressing: '🔨', degraded: '⚠️' };
+var ALERT_ICON = { active: '🚧', stopped: '🛑', stalled: '⚠️', progressing: '🔨', degraded: '⚠️', finished: '✅', unconfirmed: '❓' };
 function fmtAlertDate(iso){
   var p = String(iso || '').split('-');
   if (p.length !== 3) return iso || '';
@@ -1720,17 +1742,27 @@ function renderLists(){
   var wl = document.getElementById('alerts-list');
   wl.innerHTML = '';
   BOARD.roadworks.forEach(function(rw){
+    var st = alertStatus(rw);
     var div = document.createElement('div');
-    div.className = 'alert st-' + rw.status;
+    div.className = 'alert st-' + st;
     var head = document.createElement('div'); head.className = 'alert-head';
-    var icon = document.createElement('span'); icon.className = 'alert-ic'; icon.textContent = ALERT_ICON[rw.status] || '🚧';
+    var icon = document.createElement('span'); icon.className = 'alert-ic'; icon.textContent = ALERT_ICON[st] || '🚧';
     var title = document.createElement('strong'); title.textContent = (lang === 'fr' ? rw.title_fr : rw.title_en);
     var date = document.createElement('span'); date.className = 'datechip'; date.textContent = fmtAlertDate(rw.date);
     head.appendChild(icon); head.appendChild(title); head.appendChild(date);
-    var badge = document.createElement('span'); badge.className = 'badge b-' + rw.status; badge.textContent = (t('status')[rw.status] || rw.status);
+    var badge = document.createElement('span'); badge.className = 'badge b-' + st; badge.textContent = (t('status')[st] || st);
     var det = document.createElement('p'); det.textContent = (lang === 'fr' ? rw.detail_fr : rw.detail_en);
     var src = document.createElement('p'); src.className = 'note alert-src';
-    src.textContent = t('sourceLabel') + ' : ' + rw.source + ' — ' + rw.date + ' (' + t('reportedLabel') + ')';
+    src.textContent = t('sourceLabel') + ' : ';
+    if (rw.source_url){
+      var sa = document.createElement('a');
+      sa.href = rw.source_url; sa.target = '_blank'; sa.rel = 'noopener';
+      sa.textContent = rw.source;
+      src.appendChild(sa);
+    } else {
+      src.appendChild(document.createTextNode(rw.source));
+    }
+    src.appendChild(document.createTextNode(' — ' + rw.date + ' (' + t('reportedLabel') + ')'));
     div.appendChild(head); div.appendChild(badge); div.appendChild(det); div.appendChild(src);
     wl.appendChild(div);
   });
