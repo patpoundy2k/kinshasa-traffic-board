@@ -21275,13 +21275,25 @@
    "id": "baleinieres-bois-interdites",
    "tag_fr": "Navigation",
    "tag_en": "Navigation",
-   "title_fr": "Baleinières en bois interdites à partir du 15 novembre 2026",
-   "title_en": "Wooden baleinières banned from 15 November 2026",
-   "detail_fr": "Le ministère des Transports interdit les baleinières en bois sur le fleuve Congo et l'ensemble des voies navigables dès le 15 novembre 2026 ; les armateurs disposent d'un mois pour les remplacer par des embarcations conformes.",
-   "detail_en": "The Ministry of Transport bans wooden baleinières (whaleboats) on the Congo River and all waterways from 15 November 2026; owners have one month to replace them with compliant vessels.",
-   "source": "Bankable",
-   "source_url": "https://bankable.africa/en/climat-des-affaires/0910-3766-navigation-kinshasa-donne-un-mois-aux-armateurs-pour-remplacer-leurs-baleinieres-en-bois",
-   "date": "2026-10-09"
+   "title_fr": "Baleinières en bois — interdiction et dérogations (arrêtés des 10 et 20 novembre 2026)",
+   "title_en": "Wooden baleinières — ban and derogations (orders of 10 and 20 November 2026)",
+   "detail_fr": "Arrêté du 10 novembre 2026 : navigation des baleinières en bois formellement interdite sur le fleuve Congo dès le 15 novembre 2026. Exception de 3 mois maximum à partir du 15 novembre sur les rivières internes, en intra-provincial seulement, courtes traversées, de jour (06h00–18h00), gilet de sauvetage obligatoire, tonnage maximal respecté, points autorisés seulement. Arrêté du 20 novembre 2026 : dérogation exceptionnelle de 3 mois sur le fleuve Congo en format cargo seulement (sans passagers, équipage de 10 personnes maximum), de jour (06h00–18h00), gilet obligatoire et tonnage respecté, en attendant les baleinières métalliques.",
+   "detail_en": "Order of 10 November 2026: wooden baleinières formally banned on the Congo River from 15 November 2026. Exception of up to 3 months from 15 November on internal rivers, intra-provincial only, short crossings, daytime only (06:00–18:00), life jacket mandatory, maximum tonnage respected, authorised points only. Order of 20 November 2026: exceptional 3-month derogation on the Congo River in cargo format only (no passengers, crew of at most 10), daytime only (06:00–18:00), life jackets mandatory and tonnage respected, pending metal baleinières.",
+   "source": "Ministère des Transports (transports.gouv.cd)",
+   "source_url": "https://transports.gouv.cd/arrete-ministeriel-nvpm-mtvcd-cab-095-2026-du-10-nov-2026-portant-reglementation-de-la-navigation-des-baleinieres-en-bois/",
+   "date": "2026-11-20"
+  },
+  {
+   "id": "balisage-fleuve-kasai",
+   "tag_fr": "Navigation",
+   "tag_en": "Navigation",
+   "title_fr": "Balisage du fleuve Congo et de la rivière Kasaï — campagne lancée le 25 août 2026",
+   "title_en": "Marking of the Congo River and Kasai River — campaign launched 25 August 2026",
+   "detail_fr": "Grande campagne nationale de balisage du fleuve Congo et de la rivière Kasaï lancée le 25 août 2026 au Beach Ngobila. Deux nouveaux baliseurs de la RVF mis en service ; l'ONATRA a reçu une péniche métallique de 98 passagers fabriquée par la RVF, un bateau pousseur et cinq canots.",
+   "detail_en": "Major national marking campaign for the Congo River and Kasai River launched on 25 August 2026 at Beach Ngobila. Two new RVF buoy tenders entered service; ONATRA received a 98-passenger metal barge built by RVF, a pusher boat and five canoes.",
+   "source": "Ministère des Transports (transports.gouv.cd)",
+   "source_url": "https://transports.gouv.cd/lancement-de-la-grande-campagne-de-balisage-du-fleuve-congo-et-de-la-riviere-kasai-par-le-president-de-la-republique-felix-antoine-tshisekedi-tshilombo/",
+   "date": "2026-08-25"
   },
   {
    "id": "crue-quartiers-riverains",
@@ -21351,7 +21363,9 @@
   "fare_fr": "2 000–5 000 FC",
   "fare_en": "2,000–5,000 FC",
   "schedule_fr": "Pas d'horaire officiel publié",
-  "schedule_en": "No official timetable published"
+  "schedule_en": "No official timetable published",
+  "project_fr": "MetroKin (projet) : accord de codéveloppement signé en octobre 2026 avec l'Africa Finance Corporation pour une première phase évaluée à 877 millions USD — reconstruction des 25 km Gare Centrale ↔ aéroport de N'djili en double voie électrifiée à écartement standard, 8 gares. Financement et calendrier de chantier à confirmer ; le service ONATRA actuel reste inchangé, sans horaire officiel publié. (International Railway Journal, 26 oct. 2026)",
+  "project_en": "MetroKin (project): joint development agreement signed in October 2026 with the Africa Finance Corporation for a first phase costed at US$877 million — rebuilding the 25 km Central Station ↔ N'djili Airport line as electrified standard-gauge double track, 8 stations. Financing and construction timetable to be confirmed; the current ONATRA service is unchanged, with no official timetable published. (International Railway Journal, 26 Oct 2026)"
  },
  "dataNotes": {
   "congestion": "Typical pattern model by time of day (Africa/Kinshasa). When board.json carries a recent 'live' block (Google Routes sweep by scripts/live_refresh.py, key held server-side only), the page shows those live levels instead and falls back to the typical model when the block is stale or absent.",
