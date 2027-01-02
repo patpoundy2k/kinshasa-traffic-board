@@ -885,6 +885,7 @@ var I18N = {
     trainFrequency: "Fréquence",
     trainFare: "Tarif",
     trainSchedule: "Horaires",
+    trainProject: "Projet MetroKin",
     plannerPresets: "Trajets fréquents",
     photoCredit: "Photo : Boulevard du 30 Juin, Gombe — via RFI / Afrique",
     contactTitle: "Contact",
@@ -1060,6 +1061,7 @@ var I18N = {
     trainFrequency: "Frequency",
     trainFare: "Fare",
     trainSchedule: "Schedule",
+    trainProject: "MetroKin project",
     plannerPresets: "Frequent trips",
     photoCredit: "Photo: Boulevard du 30 Juin, Gombe — via RFI / Afrique",
     contactTitle: "Contact",
@@ -2508,7 +2510,8 @@ function renderTrainBoat(){
       [t('trainDuration'), lang === 'fr' ? tr.duration_fr : tr.duration_en],
       [t('trainFrequency'), lang === 'fr' ? tr.frequency_fr : tr.frequency_en],
       [t('trainFare'), lang === 'fr' ? tr.fare_fr : tr.fare_en],
-      [t('trainSchedule'), lang === 'fr' ? tr.schedule_fr : tr.schedule_en]
+      [t('trainSchedule'), lang === 'fr' ? tr.schedule_fr : tr.schedule_en],
+      [t('trainProject'), lang === 'fr' ? tr.project_fr : tr.project_en]
     ];
     tb.innerHTML = '';
     rows.forEach(function(r){
