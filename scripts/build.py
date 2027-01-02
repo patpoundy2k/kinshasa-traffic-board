@@ -189,74 +189,145 @@ ARTERIES = [
     },
 ]
 
-# Roadworks researched from Congolese press (Oct 2026). Each item carries
+# Roadworks/alerts researched from Congolese press. Each item carries
 # its source and date and is labelled "reported" — never presented as
 # live sensor data. Points are approximate locations for map pins.
+# Updated 2027-01-01: December 2026 items first; November 2026 items
+# whose announced period elapsed are marked finished/unconfirmed with
+# valid_until, never left as "En cours". Keep this list current: when
+# an announced duration ends, verify and update the status.
 ROADWORKS = [
     {
-        "id": "mondjiba-fermeture",
+        "id": "inondations-fin-decembre",
+        "status": "degraded",
+        "title_fr": "Inondations de fin décembre — bilan et axes touchés",
+        "title_en": "Late-December flooding — toll and affected roads",
+        "detail_fr": "Pluies des nuits du 20 au 24 décembre 2026 : inondations et glissements dans plusieurs communes (Matadi-Kibala/Mont-Ngafula, Binza Pompage, pont Makelele submergé, av. du 24 Novembre et Kasa-Vubu dès la place Molaert, Matonge). Bilan rapporté le 30 décembre : 123 morts et 8 disparus. La METTELSAT prévoit des pluies supérieures à la normale de décembre 2026 à février 2027 : prudence sur les axes bas.",
+        "detail_en": "Rain on the nights of 20-24 December 2026: flooding and landslides in several communes (Matadi-Kibala/Mont-Ngafula, Binza Pompage, Makelele bridge submerged, 24 Novembre and Kasa-Vubu avenues from Place Molaert, Matonge). Toll reported 30 December: 123 dead and 8 missing. METTELSAT forecasts above-normal rain from December 2026 to February 2027: take care on low-lying roads.",
+        "source": "Le Potentiel",
+        "source_url": "https://lepotentiel.cd/2026/12/30/kinshasa-le-bilan-des-inondations-salourdit-a-123-morts-et-8-disparus-judith-suminwa-mobilise-le-gouvernement/",
+        "date": "2026-12-30",
+        "valid_until": "2027-02-28",
+        "points": [[-4.335, 15.315]],
+    },
+    {
+        "id": "embouteillages-29-decembre",
+        "status": "degraded",
+        "title_fr": "Embouteillages persistants — Kingasani et boulevard Sendwe",
+        "title_en": "Persistent jams — Kingasani and Sendwe Boulevard",
+        "detail_fr": "Le 29 décembre 2026, de gros embouteillages persistaient malgré les mesures annoncées, notamment de Kingasani vers le Quartier 1 (marché de la Liberté, Bitabe, Tshangu) et sur le boulevard Sendwe du pont Cabu vers Cohydro.",
+        "detail_en": "On 29 December 2026, heavy jams persisted despite the announced measures, notably from Kingasani toward Quartier 1 (Marche de la Liberte, Bitabe, Tshangu) and on Sendwe Boulevard from Pont Cabu toward Cohydro.",
+        "source": "Cable.CD",
+        "source_url": "https://www.cable.cd/2026/12/29/societe/kinshasa-trois-jours-du-nouvel-les-embouteillages-persistent-malgre-les-mesures-annoncees-par-lhotel",
+        "date": "2026-12-29",
+        "valid_until": "2027-01-05",
+        "points": [[-4.382, 15.385]],
+    },
+    {
+        "id": "travaux-extreme-urgence",
         "status": "active",
-        "title_fr": "Boulevard Mondjiba — fermé 30 jours (Ngaliema)",
-        "title_en": "Mondjiba Boulevard — closed for 30 days (Ngaliema)",
-        "detail_fr": "Fermeture du tronçon entre l'avenue Avenir (sortie Maman Olangi) et l'avenue du Parc (Le Balcon) depuis le 2 novembre 2026, pour 30 jours : réhabilitation de la chaussée et réparation de l'ouvrage d'assainissement. Déviations : vers Kintambo Magasin par l'avenue Avenir ; vers le centre-ville par Bokoro, Boboliko et Basoko.",
-        "detail_en": "Closure of the stretch between Avenue Avenir (Maman Olangi exit) and Avenue du Parc (Le Balcon) since 2 November 2026, for 30 days: road rehabilitation and repair of the drainage structure. Detours: toward Kintambo Magasin via Avenue Avenir; toward the city centre via Bokoro, Boboliko and Basoko.",
-        "source": "Journal de Kinshasa",
-        "date": "2026-11-04",
-        "points": [[-4.322, 15.264]],
+        "title_fr": "Travaux d'extrême urgence après les inondations",
+        "title_en": "Extreme-urgency works after the flooding",
+        "detail_fr": "Coordination des travaux d'extrême urgence lancée le 26 décembre 2026 pour protéger les infrastructures après les inondations (OVD, Office des routes, FONER, génie militaire, RVF). La liste des axes concernés n'a pas été publiée dans l'article.",
+        "detail_en": "Coordination of extreme-urgency works launched 26 December 2026 to protect infrastructure after the flooding (OVD, Office des Routes, FONER, military engineers, RVF). The list of roads concerned was not published in the article.",
+        "source": "Infos27",
+        "source_url": "https://infos27.cd/2026/12/27/kinshasa-lancement-des-travaux-dextreme-urgence-pour-proteger-les-infrastructures/",
+        "date": "2026-12-27",
+        "points": [[-4.322, 15.311]],
+    },
+    {
+        "id": "rocades-inspection-decembre",
+        "status": "progressing",
+        "title_fr": "Rocades de Kinshasa — 42 km asphaltés sur 73 km",
+        "title_en": "Kinshasa ring roads (rocades) — 42 of 73 km asphalted",
+        "detail_fr": "Inspection présidentielle le 22 décembre 2026 des rocades Sud-Est et Sud-Ouest : 42 km asphaltés sur 73 km. Ouverture d'un premier tronçon Sud-Est prévue en 2027 ; achèvement de l'ensemble fin 2027/début 2028 selon l'ACGT.",
+        "detail_en": "Presidential inspection on 22 December 2026 of the South-East and South-West ring roads: 42 of 73 km asphalted. A first South-East section is planned to open in 2027; full completion end of 2027/early 2028 according to ACGT.",
+        "source": "ACGT",
+        "source_url": "https://acgt.cd/2026/12/22/rocades-de-kinshasa-le-president-de-la-republique-inspecte-les-travaux-a-un-an-de-leur-livraison/",
+        "date": "2026-12-22",
+        "points": [[-4.43, 15.36]],
+    },
+    {
+        "id": "carrefours-67",
+        "status": "active",
+        "title_fr": "67 carrefours sensibles réorganisés",
+        "title_en": "67 sensitive junctions reorganised",
+        "detail_fr": "Réorganisation de 67 carrefours sensibles annoncée les 18-19 décembre 2026 : équipes mixtes de la PNC en rotation, redéploiement de la Brigade d'appui à la régulation routière, déplacement d'arrêts de bus et de marchés pirates, interdiction du stationnement prolongé des camions. La liste des carrefours n'a pas été publiée.",
+        "detail_en": "Reorganisation of 67 sensitive junctions announced 18-19 December 2026: mixed PNC teams in rotation, redeployment of the road-regulation support brigade, relocation of bus stops and informal markets, ban on prolonged truck parking. The junction list was not published.",
+        "source": "MediaCongo",
+        "source_url": "https://www.mediacongo.net/article-actualite-170825_daniel_bumba_ordonne_la_delocalisation_des_arrets_de_bus_et_la_reorganisation_de_67_carrefours_pour_fluidifier_la_circulation.html",
+        "date": "2026-12-19",
+        "points": [[-4.322, 15.311]],
+    },
+    {
+        "id": "kasa-vubu-bandalungwa",
+        "status": "active",
+        "title_fr": "Avenue Kasa-Vubu — travaux lancés à Bandalungwa",
+        "title_en": "Kasa-Vubu Avenue — works launched in Bandalungwa",
+        "detail_fr": "Travaux lancés le 17 décembre 2026 sur l'avenue Kasa-Vubu à Bandalungwa (2 150 m, du pont Makelele au rond-point Moulaert, entreprise Safrimex) pour limiter les inondations, avec drainage vers Basoko/Makelele. Durée non annoncée ; aucune fermeture ni déviation signalée dans l'article.",
+        "detail_en": "Works launched 17 December 2026 on Kasa-Vubu Avenue in Bandalungwa (2,150 m, from Pont Makelele to Rond-point Moulaert, contractor Safrimex) to limit flooding, with drainage toward Basoko/Makelele. Duration not announced; no closure or diversion reported in the article.",
+        "source": "Congo Inter",
+        "source_url": "https://congointer.info/2026/12/18/kinshasa-debut-des-travaux-sur-lavenue-kasa-vubu-pour-limiter-les-inondations-a-bandalungwa/amp/",
+        "date": "2026-12-18",
+        "points": [[-4.338, 15.302]],
+    },
+    {
+        "id": "kianza-ngaba",
+        "status": "unconfirmed",
+        "title_fr": "Avenue Kianza (Ngaba) — remise en circulation annoncée le 21 décembre",
+        "title_en": "Kianza Avenue (Ngaba) — reopening announced for 21 December",
+        "detail_fr": "Après une inspection le 17 décembre 2026, la remise en circulation de l'avenue Kianza à Ngaba (2,6 km, OVD) a été annoncée pour le 21 décembre. Aucune confirmation de la réouverture effective n'a été retrouvée dans la presse au 1er janvier 2027.",
+        "detail_en": "After an inspection on 17 December 2026, the reopening of Kianza Avenue in Ngaba (2.6 km, OVD) was announced for 21 December. No confirmation that it actually reopened was found in the press as of 1 January 2027.",
+        "source": "Infos27",
+        "source_url": "https://infos27.cd/2026/12/17/infrastructures-routieres-john-banza-lunda-annonce-la-remise-en-circulation-de-lavenue-kianza/",
+        "date": "2026-12-17",
+        "points": [[-4.36, 15.325]],
+    },
+    {
+        "id": "renaissance-kisenso",
+        "status": "active",
+        "title_fr": "Avenue Renaissance (Kisenso) — bitumage relancé",
+        "title_en": "Renaissance Avenue (Kisenso) — asphalting relaunched",
+        "detail_fr": "Relance le 2 décembre 2026 des travaux de bitumage de l'avenue Renaissance à Kisenso (4,311 km), à l'arrêt depuis 2019. Durée non annoncée.",
+        "detail_en": "Asphalting works on Renaissance Avenue in Kisenso (4.311 km), stalled since 2019, were relaunched on 2 December 2026. Duration not announced.",
+        "source": "Beto.cd",
+        "source_url": "https://beto.cd/kinshasa-john-banza-relance-les-travaux-de-bitumage-de-lavenue-renaissance-a-kisenso-a-larret-depuis-2019/",
+        "date": "2026-12-02",
+        "points": [[-4.39, 15.34]],
+    },
+    {
+        "id": "plateau-professeurs-unikin",
+        "status": "progressing",
+        "title_fr": "Plateau des Professeurs (UNIKIN) — asphaltage commencé",
+        "title_en": "Plateau des Professeurs (UNIKIN) — asphalting started",
+        "detail_fr": "Début de l'asphaltage au Plateau des Professeurs (UNIKIN) le 1er décembre 2026 (Polychangda/ACGT), en parallèle des avenues Songololo et Zigida. Durée non annoncée.",
+        "detail_en": "Asphalting began at Plateau des Professeurs (UNIKIN) on 1 December 2026 (Polychangda/ACGT), in parallel with Songololo and Zigida avenues. Duration not announced.",
+        "source": "ACGT",
+        "source_url": "https://www.linkedin.com/posts/agence-congolaise-des-grands-travaux-acgt_kinshasa-travaux-durgence-d%C3%A9but-de-l-activity-7536329172747444224-jwQq",
+        "date": "2026-12-01",
+        "points": [[-4.42, 15.31]],
     },
     {
         "id": "brigade-anti-embouteillages",
         "status": "active",
         "title_fr": "Brigade mixte anti-embouteillages — déployée dès le 9 novembre 2026",
         "title_en": "Joint anti-traffic-jam brigade — deployed from 9 November 2026",
-        "detail_fr": "Une brigade mixte (Ville de Kinshasa, CNPR, Service national, sous coordination de la Police nationale) régule la circulation sur les grands boulevards et les axes principaux, et fait respecter l'interdiction des voies rapides vers l'aéroport pour les bus, 207, camions, motos, tricycles et taxis.",
-        "detail_en": "A joint brigade (City of Kinshasa, CNPR, National Service, coordinated by the National Police) regulates traffic on the main boulevards and major roads, and enforces the ban on the airport expressways for buses, 207s, trucks, motorbikes, tricycles and taxis.",
+        "detail_fr": "Une brigade mixte (Ville de Kinshasa, CNPR, Service national, sous coordination de la Police nationale) régule la circulation sur les grands boulevards et les axes principaux, et fait respecter l'interdiction des voies rapides vers l'aéroport pour les bus, 207, camions, motos, tricycles et taxis. Toujours citée comme en activité dans la presse de décembre 2026.",
+        "detail_en": "A joint brigade (City of Kinshasa, CNPR, National Service, coordinated by the National Police) regulates traffic on the main boulevards and major roads, and enforces the ban on the airport expressways for buses, 207s, trucks, motorbikes, tricycles and taxis. Still reported as operating in December 2026 press.",
         "source": "Actualite.cd",
         "date": "2026-11-08",
         "points": [[-4.322, 15.311]],
     },
     {
-        "id": "inondations-limete-kalamu",
-        "status": "active",
-        "title_fr": "Inondations — fortes pluies du 11 novembre 2026 (Limete, Kalamu)",
-        "title_en": "Flooding — heavy rain on 11 November 2026 (Limete, Kalamu)",
-        "detail_fr": "Après de fortes pluies, plusieurs quartiers inondés : avenue Canas (9e rue résidentielle, Limete) et débordement de la rivière Kalamu ; plusieurs axes difficilement praticables, circulation perturbée. Aucun bilan officiel communiqué pour l'instant.",
-        "detail_en": "After heavy rain, several neighbourhoods flooded: Avenue Canas (9e Rue residential, Limete) and the Kalamu River overflowing; several roads barely passable, traffic disrupted. No official toll reported for now.",
-        "source": "Congo24",
-        "date": "2026-11-11",
-        "points": [[-4.388, 15.357], [-4.335, 15.315]],
-    },
-      {
-                "id": "lumumba-militants-sendwe",
-                "status": "active",
-                "title_fr": "Boulevard Lumumba — réhabilitation (Limete, vers Ndolo)",
-                "title_en": "Lumumba Boulevard — rehabilitation (Limete, toward Ndolo)",
-                "detail_fr": "Réhabilitation d'un tronçon du boulevard Lumumba entre l'avenue des Militants et le boulevard Sendwe, en direction de l'aéroport de Ndolo, lancée le 13 novembre 2026 par le ministre des ITP, exécutée par l'OVD pour 45 jours : bétonnage de 770 m en 2×2 voies (environ 1,4 km de chaussée) et construction d'ouvrages d'assainissement.",
-                "detail_en": "Rehabilitation of a stretch of Lumumba Boulevard between Avenue des Militants and Boulevard Sendwe, toward Ndolo airport, launched 13 November 2026 by the Infrastructure Minister, carried out by the OVD over 45 days: concreting of 770 m in 2×2 lanes (about 1.4 km of road) and construction of drainage works.",
-                "source": "Beto.cd",
-                "date": "2026-11-13",
-                "points": [[-4.338, 15.328]],
-      },
-      {
-                "id": "saint-christophe-macons",
-                "status": "active",
-                "title_fr": "Avenue Saint-Christophe et av. des Maçons — réhabilitation (Limete, Kalamu)",
-                "title_en": "Saint-Christophe Avenue and Maçons Avenue — rehabilitation (Limete, Kalamu)",
-                "detail_fr": "Réhabilitation de l'avenue Saint-Christophe et de ses bretelles, dont l'avenue des Maçons, lancée le 13 novembre 2026 par le ministre des ITP, exécutée par l'OVD pour 45 jours : bétonnage d'environ 1,4 km de chaussée, réhabilitation du drainage et aménagement d'un collecteur vers la rivière Yolo. Axe régulièrement inondé.",
-                "detail_en": "Rehabilitation of Saint-Christophe Avenue and its side streets, including Avenue des Maçons, launched 13 November 2026 by the Infrastructure Minister, carried out by the OVD over 45 days: concreting of about 1.4 km of road, drainage rehabilitation and a collector channelingrainwater to the Yolo River. This road floods regularly.",
-                "source": "Beto.cd",
-                "date": "2026-11-13",
-                "points": [[-4.333, 15.331]],
-      },
-    {
         "id": "deuxieme-republique",
         "status": "active",
         "title_fr": "Route Deuxième République — réhabilitation (Kimbanseke)",
-        "title_en": "Deuxième République Road — rehabilitation (Kimbanseke)",
+        "title_en": "Deuxieme Republique Road — rehabilitation (Kimbanseke)",
         "detail_fr": "Réhabilitation et construction de 9,16 km, lancées le 13 octobre 2026 pour 18 mois. Entreprise : Shandong Construction International, supervision ACGT. Chantier actif.",
         "detail_en": "Rehabilitation and construction of 9.16 km, launched 13 October 2026 for 18 months. Contractor: Shandong Construction International, oversight ACGT. Works active.",
         "source": "Presse congolaise (lancement officiel, ministère des ITP)",
         "date": "2026-10-13",
+        "valid_until": "2028-04-13",
         "points": [[-4.386, 15.418]],
     },
     {
@@ -274,7 +345,7 @@ ROADWORKS = [
         "id": "barumbu-drainage",
         "status": "stalled",
         "title_fr": "Drainage presque à l'arrêt — av. Kasaï, Croix-Rouge, Bas-Congo, Bokasa",
-        "title_en": "Drainage works nearly stopped — Kasaï, Croix-Rouge, Bas-Congo, Bokasa avenues",
+        "title_en": "Drainage works nearly stopped — Kasai, Croix-Rouge, Bas-Congo, Bokasa avenues",
         "detail_fr": "Travaux d'assainissement et de drainage pratiquement à l'arrêt dans les communes de Barumbu, Kasa-Vubu et Ngiri-Ngiri, selon des rapports de mi-octobre 2026.",
         "detail_en": "Sanitation and drainage works practically stopped in the Barumbu, Kasa-Vubu and Ngiri-Ngiri communes, according to mid-October 2026 reports.",
         "source": "Rapports de presse congolaise",
@@ -285,9 +356,9 @@ ROADWORKS = [
         "id": "masina-limete",
         "status": "progressing",
         "title_fr": "Liaison Masina–Limete (Lubuaku–Ndanu) — travaux en cours",
-        "title_en": "Masina–Limete link road (Lubuaku–Ndanu) — works progressing",
+        "title_en": "Masina-Limete link road (Lubuaku-Ndanu) — works progressing",
         "detail_fr": "Travaux en progression sur la liaison Masina–Limete ; un pont est prévu sur le tracé.",
-        "detail_en": "Works progressing on the Masina–Limete link; a bridge is planned on the route.",
+        "detail_en": "Works progressing on the Masina-Limete link; a bridge is planned on the route.",
         "source": "Presse congolaise (rapport de terrain)",
         "date": "2026-10-11",
         "points": [[-4.392, 15.386]],
@@ -296,12 +367,63 @@ ROADWORKS = [
         "id": "spots-degrades",
         "status": "degraded",
         "title_fr": "Points dégradés — Landu × Birmanie (Bumbu) et Libération × Landu",
-        "title_en": "Degraded spots — Landu × Birmanie (Bumbu) and Libération × Landu",
+        "title_en": "Degraded spots — Landu x Birmanie (Bumbu) and Liberation x Landu",
         "detail_fr": "Sections de chaussée dégradées créant des embouteillages aux heures de pointe, signalées début octobre 2026.",
         "detail_en": "Degraded road sections creating peak-hour jams, reported in early October 2026.",
         "source": "MediaCongo",
         "date": "2026-10-05",
         "points": [[-4.356, 15.287], [-4.341, 15.301]],
+    },
+    # --- Terminés ou délai annoncé écoulé (ne plus présenter comme en cours) ---
+    {
+        "id": "kabambare-asphaltage",
+        "status": "finished",
+        "title_fr": "Avenue Kabambare — asphaltage terminé (Clinique Oasis – Cinq-Maisons)",
+        "title_en": "Kabambare Avenue — asphalting finished (Clinique Oasis - Cinq-Maisons)",
+        "detail_fr": "Le dernier tronçon d'asphaltage de l'avenue Kabambare (3,2 km, Barumbu/Kinshasa), entre la Clinique Oasis et Cinq-Maisons, s'est achevé le soir du 26 décembre 2026, assurant la continuité vers le rond-point des Huileries. Date de réception définitive non annoncée.",
+        "detail_en": "The final asphalting section of Kabambare Avenue (3.2 km, Barumbu/Kinshasa), between Clinique Oasis and Cinq-Maisons, was completed on the evening of 26 December 2026, ensuring continuity toward Rond-point des Huileries. No definitive handover date announced.",
+        "source": "Congo Inter",
+        "source_url": "https://congointer.info/2026/12/27/kinshasa-fin-asphaltage-avenue-kabambare-clinique-oasis-cinq-maisons/",
+        "date": "2026-12-27",
+        "valid_until": "2026-12-26",
+        "points": [[-4.31, 15.325]],
+    },
+    {
+        "id": "mondjiba-fermeture",
+        "status": "finished",
+        "title_fr": "Boulevard Mondjiba — rouvert à la circulation (Ngaliema)",
+        "title_en": "Mondjiba Boulevard — reopened to traffic (Ngaliema)",
+        "detail_fr": "Le tronçon fermé 30 jours depuis le 2 novembre 2026 (entre l'avenue Avenir, sortie Maman Olangi, et l'avenue du Parc, Le Balcon) a rouvert, selon un communiqué de l'Hôtel de ville rapporté le 5 décembre 2026 (environ 300 m en béton armé). La fermeture est terminée.",
+        "detail_en": "The stretch closed for 30 days from 2 November 2026 (between Avenue Avenir, Maman Olangi exit, and Avenue du Parc, Le Balcon) has reopened, according to a City Hall communique reported 5 December 2026 (about 300 m in reinforced concrete). The closure is over.",
+        "source": "Actu-Service (communiqué Hôtel de ville)",
+        "source_url": "https://www.actu-service.net/2026/12/kinshasa-lavenue-mondjiba-rouvre-la.html",
+        "date": "2026-12-05",
+        "valid_until": "2026-12-05",
+        "points": [[-4.322, 15.264]],
+    },
+    {
+        "id": "lumumba-militants-sendwe",
+        "status": "unconfirmed",
+        "title_fr": "Boulevard Lumumba (Militants – Sendwe) — délai de 45 jours écoulé, statut à confirmer",
+        "title_en": "Lumumba Boulevard (Militants - Sendwe) — 45-day period elapsed, status unconfirmed",
+        "detail_fr": "Réhabilitation lancée le 13 novembre 2026 par l'OVD pour 45 jours (770 m en 2×2 voies vers Ndolo, bétonnage et assainissement) : le délai annoncé s'est écoulé vers le 28 décembre 2026. Aucun article de fin de travaux, de prolongation ou de réouverture n'a été retrouvé au 1er janvier 2027 — ne pas considérer le chantier comme terminé ni comme toujours fermé sans confirmation.",
+        "detail_en": "Rehabilitation launched 13 November 2026 by the OVD for 45 days (770 m in 2x2 lanes toward Ndolo, concreting and drainage): the announced period elapsed around 28 December 2026. No completion, extension or reopening article was found as of 1 January 2027 — do not treat the works as finished or as still closed without confirmation.",
+        "source": "Beto.cd (lancement, 13 nov. 2026)",
+        "date": "2026-11-13",
+        "valid_until": "2026-12-28",
+        "points": [[-4.338, 15.328]],
+    },
+    {
+        "id": "saint-christophe-macons",
+        "status": "unconfirmed",
+        "title_fr": "Avenue Saint-Christophe et av. des Maçons — délai de 45 jours écoulé, statut à confirmer",
+        "title_en": "Saint-Christophe Avenue and Macons Avenue — 45-day period elapsed, status unconfirmed",
+        "detail_fr": "Réhabilitation lancée le 13 novembre 2026 par l'OVD pour 45 jours (environ 1,4 km, drainage et collecteur vers la Yolo) : le délai annoncé s'est écoulé vers le 28 décembre 2026. Aucun article de fin de travaux, de prolongation ou de réouverture n'a été retrouvé au 1er janvier 2027 — statut à confirmer sur place.",
+        "detail_en": "Rehabilitation launched 13 November 2026 by the OVD for 45 days (about 1.4 km, drainage and a collector to the Yolo): the announced period elapsed around 28 December 2026. No completion, extension or reopening article was found as of 1 January 2027 — status to confirm on the ground.",
+        "source": "Beto.cd (lancement, 13 nov. 2026)",
+        "date": "2026-11-13",
+        "valid_until": "2026-12-28",
+        "points": [[-4.333, 15.331]],
     },
 ]
 
@@ -560,14 +682,21 @@ def roadworks_list_html():
     preview's alert-card style; the page re-renders them from
     BOARD.roadworks in the active language (renderLists)."""
     status_icon = {"active": "🚧", "stopped": "🛑", "stalled": "⚠️",
-                   "progressing": "🔨", "degraded": "⚠️"}
+                   "progressing": "🔨", "degraded": "⚠️",
+                   "finished": "✅", "unconfirmed": "❓"}
     status_fr = {"active": "En cours", "stopped": "À l'arrêt",
                  "stalled": "Presque à l'arrêt", "progressing": "En progression",
-                 "degraded": "Dégradé"}
+                 "degraded": "Dégradé", "finished": "Terminé",
+                 "unconfirmed": "À confirmer"}
     months_fr = ["janv.", "févr.", "mars", "avr.", "mai", "juin",
                  "juil.", "août", "sept.", "oct.", "nov.", "déc."]
     items = []
+    today = date.today().isoformat()
     for rw in ROADWORKS:
+        # An announced period that has elapsed is never shown as ongoing.
+        if (rw.get("valid_until") and rw["valid_until"] < today
+                and rw["status"] in ("active", "progressing", "degraded")):
+            rw = {**rw, "status": "unconfirmed"}
         year, month, day = rw["date"].split("-")
         date_fr = f"{int(day)} {months_fr[int(month) - 1]}"
         items.append(
@@ -579,8 +708,10 @@ def roadworks_list_html():
             f'<span class="badge b-{rw["status"]}">'
             f'{status_fr.get(rw["status"], rw["status"])}</span>'
             f'<p>{rw["detail_fr"]}</p>'
-            f'<p class="note alert-src">Source : {rw["source"]} — '
-            f'{rw["date"]} (signalé, à confirmer sur place)</p>'
+            f'<p class="note alert-src">Source : '
+            + (f'<a href="{rw["source_url"]}" target="_blank" rel="noopener">'
+               f'{rw["source"]}</a>' if rw.get("source_url") else rw["source"])
+            + f' — {rw["date"]} (signalé, à confirmer sur place)</p>'
             "</div>"
         )
     return "\n".join(items)
